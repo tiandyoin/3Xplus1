@@ -30,3 +30,7 @@ odd numbers multiplied by 3 plus 1' for positive integers, and whether the final
 But now I try to proof it. 
 If there's any mistake in my proof, please point it out.
 Welome to email to tiandyoin@163.com
+
+
+For english: "3X+1 en.txt"
+For chinese: "3X+1 zh.txt"
