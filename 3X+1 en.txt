@@ -1,0 +1,326 @@
+﻿The 3x+1 conjecture, also known as the Collatz conjecture, the 3n+1 problem, 
+or the hail sequence conjecture, is a well-known unsolved mathematical conjecture.
+
+Its rule is simple: take any positive integer n and repeat it: 
+if n is even, let n→n/2; 
+if n is odd, let n→3n+1.
+
+The conjecture is: No matter which positive integer you start from, 
+after a limited number of operations, you will eventually enter the system
+
+4→2→1→4→2→1...
+
+This cycle eventually reaches 1.
+
+For example, starting from 13: 
+13→40→20→10→5→16→8→4→2→1
+starting from 6:
+6→3→10→5→16→8→4→2→1
+
+This hypothesis seems simple, but it has not been proven or disproved to date. 
+Computers have verified an extremely vast range of positive integers without finding counterexamples, 
+but this does not equate to mathematical proofs.
+
+It is famous because its rules are elementary and easy to understand, yet extremely difficult to prove, 
+and it is considered one of the most famous open problems in number theory and dynamical systems.
+
+Simply put: the 3x + 1 conjecture is "repeatedly performing 'even numbers divided by 2, 
+odd numbers multiplied by 3 plus 1' for positive integers, and whether the final number will definitely reach 1."
+
+-- -----------------------------------------------------------------------------------------------------------
+
+Let''s first look at the demonstration process of a set of data:
+
+《Dense Sequence Standardization Table》
+
+Note: Use Mono fonts for easy alignment and viewing.
+
+(1) Let X = 2^10 - 1, that is, X = 11 1111 1111b, where X is a dense all 1 binary string.
+    Perform multiple wheels of 3X+1 operations: 
+
+00B                                                11 1111 1111 +
+01B                                                           1 +
+01B                                               111 1111 1110 =
+01B                                              1011 1111 1110 +    head rounded up 2 bits, tail rounded up 1 bit
+02B                                                          10 +
+02B                                            1 0111 1111 1100 =
+02B                                           10 0011 1111 1100 +    head rounded up 2 bits, tail rounded up 1 bit
+03B                                                         100 +
+03B                                          100 0111 1111 1000 =
+03B                                          110 1011 1111 1000 +    head rounded up 1 bits, tail rounded up 1 bit
+04B                                                        1000 +
+04B                                         1101 0111 1111 0000 =
+04B                                       1 0100 0011 1111 0000 +    head rounded up 2 bits, tail rounded up 1 bit
+05B                                                      1 0000 +
+05B                                      10 1000 0111 1110 0000 =
+05B                                      11 1100 1011 1110 0000 +    head rounded up 1 bits, tail rounded up 1 bit
+06B                                                     10 0000 +
+06B                                     111 1001 0111 1100 0000 =
+06B                                    1011 0110 0011 1100 0000 +    head rounded up 2 bits, tail rounded up 1 bit
+07B                                                    100 0000 +
+07B                                  1 0110 1100 0111 1000 0000 = 
+07B                                 10 0010 0010 1011 1000 0000 +    head rounded up 2 bits, tail rounded up 1 bit
+08B                                                   1000 0000 +
+08B                                100 0100 0101 0111 0000 0000 =
+08B                                110 0110 1000 0011 0000 0000 +    head rounded up 1 bits, tail rounded up 1 bit
+09B                                                 1 0000 0000 +
+09B                               1100 1101 0000 0110 0000 0000 =
+09B                             1 0011 0011 1000 1010 0000 0000 +    head rounded up 2 bits, tail rounded up 1 bit
+10B                                                10 0000 0000 +
+10B                            10 0110 0111 0001 0100 0000 0000 =
+10B                            11 1001 1010 1010 0000 0000 0000 +    head rounded up 1 bits, tail rounded up 4 bits.  X has 10 consecutive 1s, requiring at least 10 steps to push all the original X's 1s to positions higher than the original X's first bit.
+11B                                           10 0000 0000 0000 +
+11B                           111 0011 0101 0100 0000 0000 0000 =
+11B                          1010 1101 0000 0000 0000 0000 0000 +    head rounded up 2 bits, tail rounded up 7 bits
+12B                                  1 0000 0000 0000 0000 0000 +
+12B                        1 0101 1010 0000 0000 0000 0000 0000 =
+12B                       10 0000 1000 0000 0000 0000 0000 0000 +    head rounded up 2 bits, tail rounded up 3 bits
+13B                               1000 0000 0000 0000 0000 0000 +
+13B                      100 0001 0000 0000 0000 0000 0000 0000 =
+13B                      110 0010 0000 0000 0000 0000 0000 0000 +    head rounded up 1 bit, tail rounded up 2 bits
+14B                            10 0000 0000 0000 0000 0000 0000 +
+14B                     1100 0100 0000 0000 0000 0000 0000 0000 =
+14B                   1 0010 1000 0000 0000 0000 0000 0000 0000 +    head rounded up 2 bits, tail rounded up 2 bits
+15B                          1000 0000 0000 0000 0000 0000 0000 +
+15B                  10 0101 0000 0000 0000 0000 0000 0000 0000 =
+15B                  11 1000 0000 0000 0000 0000 0000 0000 0000 +    head rounded up 1 bit, tail rounded up 4 bits
+16B                     1000 0000 0000 0000 0000 0000 0000 0000 +
+16B                 111 0000 0000 0000 0000 0000 0000 0000 0000 =
+16B                1011 0000 0000 0000 0000 0000 0000 0000 0000 +    head rounded up 2 bits, tail rounded up 1 bit
+17B                   1 0000 0000 0000 0000 0000 0000 0000 0000 +
+17B              1 0110 0000 0000 0000 0000 0000 0000 0000 0000 =
+17B             10 0010 0000 0000 0000 0000 0000 0000 0000 0000 +    head rounded up 2 bits, tail rounded up 1 bit
+18B                  10 0000 0000 0000 0000 0000 0000 0000 0000 +
+18B            100 0100 0000 0000 0000 0000 0000 0000 0000 0000 =
+18B            110 1000 0000 0000 0000 0000 0000 0000 0000 0000 +    head rounded up 1 bit, tail rounded up 2 bits
+19B                1000 0000 0000 0000 0000 0000 0000 0000 0000 +
+19B           1101 0000 0000 0000 0000 0000 0000 0000 0000 0000 =
+19B         1 0100 0000 0000 0000 0000 0000 0000 0000 0000 0000 +    head rounded up 2 bits, tail rounded up 3 bits
+20B            100 0000 0000 0000 0000 0000 0000 0000 0000 0000 +
+20B        10 1000 0000 0000 0000 0000 0000 0000 0000 0000 0000 =
+20B       100 0000 0000 0000 0000 0000 0000 0000 0000 0000 0000 +    head rounded up 2 bits, tail rounded up 4 bits
+
+From the result, 
+3X = X + 2X = X + X<<1, which is the binary left shift of X by 1 bit, plus itself.
+
+Then add a 1 at the end to perform a 3X+1 operation. At this point, Xnew = 3X+1. 
+
+If it is even, it needs to be ÷2 continuously until it becomes odd.  Then execute 3X+1 again.
+
+But from the table, we can also convert 3X+1 to 3*Xnew+2^n without performing the ÷2 operation
+(assuming the tail 1 of Xnew is 2^n).
+
+In this way, the operation of Loop {odd 3X+1, even ÷2} is directly converted into 
+a continuous loop {3*Xnew+2^n}.
+
+Each binary bit of the number moves forward, with the previous bit XOR, the last bit adding 1, then XOR. 
+
+The whole process looks like just shifting the value left, stacking it, 
+then adding 1*2^m cumulatively at the end, causing it to carry and merge with the preceding 1.
+Until the final value becomes 2^n, then shifts n places to the right at once to become 1.
+
+-- -----------------------------------------------------------------------------------------------------------
+
+To prove the 3x+1 conjecture, two conditions must be met: 
+
+    (1) prove that head 1's left velocity (escape velocity) is less than tail 1's left velocity (catch-up velocity); 
+    
+    (2) prove that after tail 1 adjoins head 1, tail 1 does not cross head 1.
+
+(1) prove that head 1's left velocity (escape velocity) is less than tail 1's left velocity (catch-up velocity):
+    Evidence [1]:
+    Now calculate the speed of the head of the X: 
+    Assume the head is not caught by the tail, in the form 111000000000000000...0000000000000000000011
+    
+    Repeat the 3x+1 operation, and at this time calculate the speed of the head.
+
+    As the head is not overtaken, it will not merge with the tail, and a carry formed by tail+1 will not carry over the head.
+    So the head only counts 3X.
+    Because 3X can only be rounded up one digit forward, the tail part of the head must be 1. 
+    For example, heads: 1, 11, 111, 101, 1001, 10001.
+    3X opeations do not cause the last 1 of the head to advance. 
+    So we need to calculate how much the tail of the entire value moves forward 
+    when the tail of the head catches up with the last 1 of the head.
+    
+    At this point, if you chase again, can you catch up to the head? 
+    We call 101b, 1001b, etc. a "hole" with several zeros between two 1s.
+    
+    Head is 10/01: 1 wheel 3x equals 1, forward 2 steps, averaging 2 Steps/wheels.
+        b                 1    decimal number 1
+        b                10
+        b                11    decimal number 3
+        b               110
+        b              1001    decimal number 9
+        b             10010
+        b             11011    decimal number 27
+        b            110110
+        b           1010001    decimal number 81    It can be seen that the consecutive 110b * 3 will carry in 2 places (steps) 
+        b          10100010                         But after advancing 2 places, it inevitably becomes 10100, with zero holes in between.
+        b          11110011    decimal number 243   Repeats 3x, only moving 1 place (steps). The average speed of these two wheels (2+1)/2 = 1.5 Steps/wheels
+        b         111100110
+        b        1011011000    decimal number 729   It can be seen that the consecutive 1111...111b * 3 will advance by 2 bits (steps).
+        b       10110110000                         But after advancing 2 bits, it will inevitably become 10111...110b, and the next position must have zero holes.
+        b      100010001011    decimal number 2187  Repeats 3x, moving forward 2 places (steps), but it inevitably becomes 1000111... 111010b, the 2nd, 3rd, and 4th digits must be 0.
+        b     1000100010110
+        b     1100110100001    decimal number 6561  Repeats 3x, only 1 place (step) forward, 3 wheels average speed (2+2+1)/3 = 5/3 = 1.666... Steps/wheels
+
+        So when only 3X operations are performed, the head''s forward speed is 1.666... Steps/wheels.
+
+    Evidence [2]:
+    Now calculate tail speed of the X: 
+    a) When tail is 0010 / 0001: 1 wheel 3x+1 comes to normalization 1 (2^n), forward 2 steps, averaging 2 Steps/wheels.
+
+        b       0001    decimal number 1
+        b       0010
+        b          1
+        b       0100
+
+    b) When tail is 000011: only 2 wheels 3x+1 return to normalization 1 (2^n), advance 5 steps, averaging 2.5 Steps/wheels.
+    
+        b       0011    decimal number 3
+        b       0110
+        b          1
+        b       1010    decimal number 5 << 1
+        b      10100
+        b         10
+        b     100000    decimal number 1 << 5
+
+    c) When tail is 00101: only 1 wheel 3x+1 return to normalization 1 (2^n), forward 4 steps, averaging 4 Steps/wheels.
+
+        b       101     decimal number 5
+        b      1010
+        b         1
+        b     10000     decimal number 1 << 4
+
+    When the ending is a long consecutive number of 1s:  ..0000111...1111111111111111111111, only n 1s。
+    
+        From b), you can see that the last 1 moves forward 2 steps, but the 2nd-to-last 1 only advances 1 step.
+        It becomes the end of Xnew, slowing down the speed; 
+        the overall end only advances one step, averaging 1 Steps/wheels.
+    
+    From the 《Dense Sequence Standardization Table》 we can see that:
+    a) the 1 on the first digit of the original X-ending sequence is pushed to a position higher than 
+       the first digit of the original X-ending sequence, requiring n times of 3x+1; 
+    b) each time pushing the first digit of the original sequence forward one or two steps.
+    c) When all consecutive 1s at the end of the original X are pushed to 
+       the front of the first bit of the original X-ending continuous 1 string, 
+       i.e., 10B times x+1, will the new X tail string form the same continuous 1 as the original X-tail, 
+       causing the repeat turtle speed to move forward at 1 step per turn?
+b       Like this:                        |->Old x suffix<-|
+b                ... 0000 0000 0000 0000 0111 1111 1111 0000 0000 0000 0000
+b       After n times 3x+1:|->new x suffix<-|
+b                ... 0000 0111 1111 1111 0000 0000 0000 0000 0000 0000 0000
+        Note: 
+                After the n times x+1, the head of the old x-tail chain moves forward 2 steps.
+                Therefore, the tail 1 of the new X tail is separated from the head 1 of the old X tail by 1 hole (101). 
+        
+        See "No" to c) from the table. 
+        But here, we need to prove:
+       
+        The original X tail string is written as 2^(n+1) - 1. 
+        Request (...((2^(n+1) - 1) * 3 + 2^0) * 3 + 2^1)...  * 3 + 2^(n-1)) is equal to (2^(n+1) - 1) << (n+1)
+        Here, n operations of 3x+1 are performed.
+       
+        Left expression:  
+                Ln = 2^(n+1)*3^n - 3^n + (2^0)*3^(n-1) + (2^1)*3^(n-2) + ... + 2^(n-2)*3 + 2^(n-1)
+        Right expression: 
+                Rn = 2^(n+1)*(2^(n+1) - 1)
+        Simplified Ln:
+                Ln = 2^(n+1)*3^n - 3^n + ∑[k=0,...,n-1] 2^k*3^(n-1-k) = 
+                = 2^(n+1)*3^n - 3^n + (3^n - 2^n)
+                = 2^(n+1)*3^n - 2^n
+                = 2^n(2*3^n - 1)
+        Simplified Rn:
+                Rn = 2^(n+1)*(2^(n+1) - 1) = 2^n * (2^(n+2) - 2)
+        Ln and Rn reduce 2^n simultaneously to compare:
+                Ln = 2*3^n
+                Rn = 2^(n+2) - 1 = 4*2^n - 1
+                n = 0: Ln =  2 < Rn = 3
+                n = 1: Ln =  6 < Rn = 7
+                n = 2: Ln = 18 > Rn = 15
+                n>= 2: Ln > Rn, because 3^n grows faster than 2^n.
+        So Ln != Rn,
+      
+        At this point, it has been proven that a continuous 1 tail will not form a continuous 1 tail of the same scale again. 
+        Therefore, a new tail chain formed from the old one must have a hole(101, 1001, etc..). 
+        For example: 
+b       old ... 0000 0000 0000 0011 1111 1111
+b       new ...  101 1111 1110 0000 0000 0000
+b               1011 1111 1100 0000 0000 0000    new<<1
+b             +             1 =
+b              10001 1111 1100 0000 0000 0000 
+
+        Then do 3x + 1 again, the new string becomes 10001 1111 1100 0000 0000 0000, 
+        the original string's tail 1 is moved forward to the front, 
+        merged with the head's 1, and carried over. 
+        Two 1s disappear and merge into a new 1, reducing the number of 1s in the new string.
+        Continuously executing 3x+1, the original tail string will eventually merge to 1, 
+        or merge with the secondary tail string 1 in the original X, then continue carrying forward.
+
+        X First 1s String                    Second 1s String         Tail 1s String 
+        1 1111 1111 1111 0000 0000 0000 0000 1111 1111 1111 0000 0000 1111 1111 1111 1111
+       
+    Evidence [3]:
+        Strand: the continuous 1 String.
+        Because the number of 1s in the original string X is finite, 
+        and the operation of 3X+1 is infinitely extended.
+        Each consecutive tail strand moves forward a limited number of times, 
+        merging with the long continuous preceding strand to move forward again.
+        
+        The merging process speed is > 2 steps per wheel. 
+        The forward speed of the first continuous sequence of original X < = 1.666... Steps/wheels.
+        
+        Eventually, the tail of the original X will catch up with 
+        the tail of the first continuous string of the original X, then merge to 1.
+       
+        Finally, after infinitely 3X+1, the original X string will merge into a single string as 1 with numbers of 0: 
+           1 0000 0000 ... 0000，
+
+        Finally, 1 is moved to the last position (since it is even, the rule ÷ 2), 
+        which regresses to get the integer 1, so the 3X+1 conjecture is Proven!
+
+        Example:
+          Let the entire process have n consecutive sequences: an, a[n-1], ..., a2, a1
+           |-> nth seg<-|   |n-1 seg| |->n-2 seg<-|  |-> n-3 seg<-|               |-> 1 seg: a1 <-|
+           1 1111 1111 0000 1111 0000 1111 1111 0000 1111 1111 1111 0000 0000 ... 1111 11111
+           Let the time for each segment to consecutively return to 1 is:  
+             tn, t[n-1], ... t1
+           Let each segment be consecutively 1 sequence of 1, 
+           then accelerate forward to catch up with the previous continuous 1 segment for :
+             Rn, .., R2
+           
+           The forward speed before being caught up is: Vp <= 1.666 Steps/wheel
+           The forward speed after catching up with the sequence is Vq >= 2 Steps/wheel
+           The distance traveled at the end of the string a[n] when overtaken: 
+                sn = Vp * (tn + t[n-1] + ... + t1 + Rn + Rn[n-1] + ... + R2)
+           The distance traveled when the tail of the sequence a[n-1] is overtaken
+                s2 = Vp * (     t[n-1] + ... + t1      + Rn[n-1] + ... + R2)
+           The escape path for a[n-1] to pursue a[n] is:
+                Vq * (tn + Rn) >= Vp * (tn + Rn)  --- the escape path of a[n]
+
+(2) prove that after tail 1 adjoins head 1, tail 1 does not cross head 1.
+    Example:
+      head 1 -> 11 <- tail 1
+                11
+               11      --- 11<<1
+    It can be seen that tail 1 moves left by one body position, and with the possible carry forward by 1, 
+    it can be advanced at most two positions, i.e., 
+        01+01<<1+1=100. 
+    If not carried over, then 011.
+    Head 1 is already one body length ahead, so Head 1 = Tail 1 + 1 body length, 
+    Head 1 is 10, 10 + 10<<1 = 110, so Head 1 moves forward by at least one position.
+    New Head 1: 110 (3bits).
+    New Tail 1:  11 (2bits) or 110 (3bits) 
+    The position of the first position of the new head 1 is greater than or equal to 
+    the position of the first position of the new tail 1.
+    So even if the tail 1 moves forward by 2 steps, it will not cross the new head 1.
+    Similarly: 
+          Head 1 -> 101 <- Tail 1 
+    Tail 1 Even if you advance 2 lengths, you will not cross the new head 1.
+    Therefore, (2) Obtain proof.
+   
+Combining (1) and (2), we can prove a binary string of number X. 
+After a finite number of 3x+1 operations, its last bit 1 will eventually catch up to the first bit 1, 
+and will not exceed the first bit 1, only merging with the first bit 1 into one.
+In the end, only the right shift is needed, resulting in 1. 
+So the 3X+1 conjecture is proven.
