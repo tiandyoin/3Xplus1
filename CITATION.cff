@@ -1,0 +1,16 @@
+﻿cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+authors:
+  - family-names: "Lin"
+    given-names: "Jinpo"
+    orcid: ""
+title: "Try to prove the 3x+1 conjecture"
+version: 1.0.0
+url: "https://github.com/tiandyoin/3Xplus1"
+preferred-citation:
+  type: unpublished # 或 preprint
+  authors:
+    - family-names: "Lin"
+      given-names: "Jinpo"
+  title: "Try to prove the 3x+1 conjecture"
+  year: 2026
