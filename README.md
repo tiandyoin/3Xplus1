@@ -2,13 +2,17 @@ The 3x+1 conjecture, also known as the Collatz conjecture, the 3n+1 problem,
 or the hail sequence conjecture, is a well-known unsolved mathematical conjecture.
 
 Its rule is simple: take any positive integer n and repeat it: 
+---
 if n is even, let n→n/2; 
+---
 if n is odd, let n→3n+1.
+---
 
 The conjecture is: No matter which positive integer you start from, 
 after a limited number of operations, you will eventually enter the system
 
 4→2→1→4→2→1...
+---
 
 This cycle eventually reaches 1.
 
